@@ -51,10 +51,11 @@ check_tools() {
 }
 
 do_install() {
-  command -v brew >/dev/null 2>&1 || fail "Homebrew isn't installed yet. See step 1 of the setup guide."
+  command -v brew >/dev/null 2>&1 || fail "Homebrew isn't installed yet. See step 3 of the setup guide."
   local bindir; bindir="$(brew --prefix)/bin"
   mkdir -p "$APP_DIR"
-  cp "$0" "$APP_DIR/reel.sh" && chmod +x "$APP_DIR/reel.sh"
+  [ "$0" -ef "$APP_DIR/reel.sh" ] || cp "$0" "$APP_DIR/reel.sh"
+  chmod +x "$APP_DIR/reel.sh"
   ln -sf "$APP_DIR/reel.sh" "$bindir/reel" || fail "couldn't add the 'reel' command to $bindir"
   if [ ! -f "$MODEL" ]; then
     say "Downloading the free speech model (about 150 MB, one time only)..."
